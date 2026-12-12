@@ -57,3 +57,12 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     end
   end,
 })
+
+-- Format with clang
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = { "c", "cpp" },
+  callback = function()
+    vim.bo.formatprg = "clang-format --style=file --fallback-style=LLVM"
+  end,
+})

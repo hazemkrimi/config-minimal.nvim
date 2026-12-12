@@ -1,15 +1,15 @@
 -- Theme
 
-vim.cmd.colorscheme("lunaperche")
+vim.cmd.colorscheme("habamax")
 
 -- Basic
 
-vim.wo.number = true
-vim.o.relativenumber = true
+vim.wo.number = false
 vim.o.cursorline = true
 vim.o.wrap = false
 vim.o.scrolloff = 10
 vim.o.sidescrolloff = 8
+vim.g.loaded_nvim_dir_plugin = 1
 
 -- Indentation
 
@@ -33,7 +33,6 @@ vim.o.signcolumn = "yes"
 vim.o.showmatch = true
 vim.o.matchtime = 2
 vim.o.cmdheight = 1
-vim.o.completeopt = "menuone,noinsert,noselect"
 vim.o.pumheight = 10
 vim.o.lazyredraw = true
 vim.o.synmaxcol = 300
