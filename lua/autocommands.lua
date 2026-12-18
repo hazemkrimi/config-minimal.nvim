@@ -1,7 +1,6 @@
 local augroup = vim.api.nvim_create_augroup("UserConfig", {})
 
 -- Highlight yanked text
-
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = augroup,
   callback = function()
@@ -10,7 +9,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- Return to last edit position when opening files
-
 vim.api.nvim_create_autocmd("BufReadPost", {
   group = augroup,
   callback = function()
@@ -27,7 +25,6 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- Auto-close terminal when process exits
-
 vim.api.nvim_create_autocmd("TermClose", {
   group = augroup,
   callback = function()
@@ -38,7 +35,6 @@ vim.api.nvim_create_autocmd("TermClose", {
 })
 
 -- Auto-resize splits when window is resized
-
 vim.api.nvim_create_autocmd("VimResized", {
   group = augroup,
   callback = function()
@@ -47,7 +43,6 @@ vim.api.nvim_create_autocmd("VimResized", {
 })
 
 -- Create directories when saving files
-
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = augroup,
   callback = function()
@@ -59,10 +54,15 @@ vim.api.nvim_create_autocmd("BufWritePre", {
 })
 
 -- Format with clang
-
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "c", "cpp" },
   callback = function()
     vim.bo.formatprg = "clang-format --style=file --fallback-style=LLVM"
   end,
+})
+
+-- Copen after grep (ripgrep must be installed!)
+vim.api.nvim_create_autocmd("QuickFixCmdPost", {
+  pattern = { "grep", "vimgrep" },
+  command = "copen",
 })

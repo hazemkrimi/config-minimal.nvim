@@ -1,9 +1,7 @@
 -- Theme
-
 vim.cmd.colorscheme("habamax")
 
 -- Basic
-
 vim.wo.number = false
 vim.o.cursorline = true
 vim.o.wrap = false
@@ -12,7 +10,6 @@ vim.o.sidescrolloff = 8
 vim.g.loaded_nvim_dir_plugin = 1
 
 -- Indentation
-
 vim.o.tabstop = 2
 vim.o.softtabstop = 2
 vim.o.shiftwidth = 2
@@ -21,12 +18,12 @@ vim.o.smartindent = true
 vim.o.autoindent = true
 
 -- Search
-
 vim.o.ignorecase = true
 vim.o.smartcase = true
+vim.opt.grepprg = "rg --vimgrep --smart-case"
+vim.opt.grepformat = "%f:%l:%c:%m"
 
 -- Visual
-
 vim.o.winborder = "single"
 vim.o.termguicolors = true
 vim.o.signcolumn = "yes"
@@ -38,7 +35,6 @@ vim.o.lazyredraw = true
 vim.o.synmaxcol = 300
 
 -- File
-
 vim.o.backup = false
 vim.o.writebackup = false
 vim.o.swapfile = false
@@ -50,7 +46,6 @@ vim.o.ttimeoutlen = 0
 vim.o.autoread = true
 
 -- Behavior
-
 vim.o.hidden = true
 vim.o.errorbells = true
 vim.o.backspace = "indent,eol,start"
@@ -62,29 +57,19 @@ vim.opt.clipboard:append 'unnamedplus'
 vim.opt.iskeyword:append '-'
 vim.opt.path:append '**'
 
--- Folding
-
-vim.o.foldmethod = "expr"
-vim.o.foldexpr = "nvim_treesitter#foldexpr()"
-vim.o.foldlevel = 99
-
 -- Split Behavior
-
 vim.o.splitbelow = true
 vim.o.splitright = true
 
 -- Command Line Completion
-
 vim.o.wildmenu = true
 vim.o.wildmode = "longest:full,full"
 
 -- Performance
-
 vim.o.redrawtime = 10000
 vim.o.maxmempattern = 20000
 
 -- Undo Directory
-
 local undodir = vim.fn.expand("~/.vim/undodir")
 if vim.fn.isdirectory(undodir) == 0 then
   vim.fn.mkdir(undodir, "p")
