@@ -66,10 +66,3 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   pattern = { "grep", "vimgrep" },
   command = "copen",
 })
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "jai",
-  callback = function()
-    vim.treesitter.stop()
-  end,
-})
