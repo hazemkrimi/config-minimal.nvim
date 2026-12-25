@@ -19,9 +19,9 @@ end, opts)
 -- Open netrw
 vim.keymap.set("n", "<leader>e", ":Explore<CR>", opts)
 
--- Run compilation command
+-- Run command
 vim.keymap.set("n", "<leader>c", function()
-  vim.ui.input({ prompt = "build command: ", completion = "shellcmd" }, function(cmd)
+  vim.ui.input({ prompt = "command: ", completion = "shellcmd" }, function(cmd)
     if cmd and cmd ~= "" then
       vim.cmd("cgetexpr system(" .. vim.fn.string(cmd) .. ") | copen")
     end
